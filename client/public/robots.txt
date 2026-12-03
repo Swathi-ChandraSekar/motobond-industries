@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+# The Employee and Admin portals are internal tools, not marketing pages.
+Disallow: /admin
+Disallow: /employee
+
+# Sitemap line below is completed at build time from VITE_SITE_URL, and dropped if that is not set.
+Sitemap: __SITE_URL__/sitemap.xml

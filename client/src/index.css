@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* Design tokens. Website uses brand-* (burgundy) + ink-*; portals use accent (orange) + primary (blue). */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-brand-50: #fbf1f4;
+  --color-brand-100: #f4dbe2;
+  --color-brand-400: #b04a68;
+  --color-brand-500: #95304d;
+  --color-brand-600: #781f36;
+  --color-brand-700: #5f192b;
+  --color-brand-800: #471320;
+
+  --color-ink-50: #f5f5f6;
+  --color-ink-200: #d4d4d8;
+  --color-ink-400: #9a9aa2;
+  --color-ink-600: #55555c;
+  --color-ink-700: #3a3a40;
+  --color-ink-800: #26262b;
+  --color-ink-900: #17171a;
+  --color-ink-950: #0d0d0f;
+
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+
+  /* Company website (Phase 1) tokens: `mb-` prefixed, used only by src/website/* and the
+     website layout, so they cannot collide with the portal palette above. */
+  --color-mb-black: #171719;
+  --color-mb-graphite: #29292d;
+  --color-mb-steel: #77777b;
+  --color-mb-burgundy: #781f36;
+  --color-mb-white: #ffffff;
+  --color-mb-mist: #e8e8e8;
+  --font-mb-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mb-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; } /* sticky website navbar offset */
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { @apply bg-white text-slate-800 antialiased; font-family: var(--font-sans); }
+  :focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: 2px; }
+}
+
+/* ------------------------------------------------------------------
+   Company website motion (scoped to .mb-site; portals are unaffected).
+   Everything here is disabled under prefers-reduced-motion.
+   ------------------------------------------------------------------ */
+.mb-site .mb-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--mb-delay, 0ms);
+  will-change: opacity, transform;
+}
+.mb-site .mb-reveal.is-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@keyframes mb-fade-up {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mb-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes mb-hero-zoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+.mb-site .mb-enter {
+  opacity: 0;
+  animation: mb-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--mb-delay, 0ms);
+}
+.mb-site .mb-hero-img { animation: mb-hero-zoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Smooth colour/transform feedback on interactive website elements. */
+.mb-site a,
+.mb-site button { transition-property: color, background-color, border-color, box-shadow, transform, filter, opacity; transition-duration: 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-site .mb-reveal { opacity: 1; transform: none; transition: none; }
+  .mb-site .mb-enter { opacity: 1; animation: none; }
+  .mb-site .mb-hero-img { animation: none; }
+  .mb-site *,
+  .mb-site *::before,
+  .mb-site *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

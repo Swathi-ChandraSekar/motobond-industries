@@ -1,0 +1,6 @@
+[
+  { "name": "Demo Double-Sided Tape 12mm", "sku": "DEMO-DS-12", "category": "Double-sided", "brand": "Demo Brand", "width": 12, "thickness": 0.15, "standardRollLength": 50, "purchasePrice": 120, "sellingPrice": 160, "minimumStock": 5 },
+  { "name": "Demo Single-Sided Tape 24mm", "sku": "DEMO-SS-24", "category": "Single-sided", "brand": "Demo Brand", "width": 24, "thickness": 0.10, "standardRollLength": 100, "purchasePrice": 90, "sellingPrice": 125, "minimumStock": 10 },
+  { "name": "Demo Masking Tape 18mm", "sku": "DEMO-MK-18", "category": "Masking", "brand": "Demo Brand", "width": 18, "thickness": 0.12, "standardRollLength": 50, "purchasePrice": 40, "sellingPrice": 60, "minimumStock": 8 },
+  { "name": "Demo Foam Mounting Tape 19mm", "sku": "DEMO-FM-19", "category": "Foam", "brand": "Demo Brand", "width": 19, "thickness": 1.0, "standardRollLength": 10, "purchasePrice": 210, "sellingPrice": 280, "minimumStock": 4 }
+]
